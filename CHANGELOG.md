@@ -1,6 +1,7 @@
 # Changelog
 # [Unreleased]
 ## Added
+- materials: base layers after Hesse's own sketches, `sand()`, `satin()`, `lichen()`, `lacquer()`, `pebbles()`, `neon()`, `paint()`, `tilt()`, and the finishes `.grit()`, `.linger()`, `.dye()` (examples in `sketches/examples/materials`)
 - the dev server always listens on http://127.0.0.1:5173 (also for `npm run live`) and stops with an error if 5173 is taken, so the Spotify login can always return
 - the project's open-licensed font kit in `public/fonts/` (`fonts/hydra-fonts.js` loader, `fonts/fonts.css`)
 - `uboa()`: plays `vids/uboa.mp4` on s0 only while Uboa - The Origin of My Depression plays on the connected Spotify account, looping, with its synced lyrics centred in Newsreader as translucent, softly glowing light over the untouched video; lyrics style `glow` / `glowSize`, kept at the song's position; `song.video(match, url, options)` does the same for any song and video. `npm run dev` serves the repo's `vids/` folder (not committed)

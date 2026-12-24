@@ -383,6 +383,40 @@ for (const ext of extensions.filter((e) => e.collection === 'effects')) {
   }
 }
 
+// materials: signatures by hand (they are functions around chains, not plain setFunction() calls)
+const materialSignatures = {
+  sand: 'grain: HydraParam = 64, folds: HydraParam = wandering, speed: HydraParam = 1, buffer: HydraOutput = o3',
+  satin: 'folds: HydraParam = 3, sheen: HydraParam = 0.6, hue: HydraParam = 0.64, speed: HydraParam = 1',
+  lichen: 'cells: HydraParam = 24, growth: HydraParam = 0.1, speed: HydraParam = 0.4, buffer: HydraOutput = o2',
+  lacquer: 'tiles: HydraParam = 4, shine: number | (() => number) = 1, speed: number = 1, buffer: HydraOutput = o1',
+  pebbles: 'columns: HydraParam = 7, rows: HydraParam = 5, size: HydraParam = 0.9, sway: HydraParam = 0.3',
+  neon: 'b: number[] = [1, 2, 3, 4, 5, 4, 3, 2], c: number[] = [2, 3, 4, 5, 6, 5, 4, 3], sb: number = 1, sc: number = 1',
+  paint: 'sides: HydraParam = 4, pace: number = 5, buffer: HydraOutput = o0',
+  tilt: 'freq: HydraParam = 4, speed: number | (() => number) = 3, react: number | (() => number) = 0.1, colour: HydraParam = 2',
+  grit: 'cells: HydraParam = 64, amount: HydraParam = 0.1, speed: HydraParam = 1',
+  linger: 'buffer: HydraOutput = o0, times: number | (() => number) = 3',
+  dye: 'speed: number = 1'
+}
+materialSignatures.tilt_c = materialSignatures.tilt
+// 'a: T = 1, b: U = 2' -> [{ name, type, default }]
+const materialParams = (name) => materialSignatures[name].split(/, (?=\w+: )/).map((p) => {
+  const [, param, type, fallback] = p.match(/^(\w+): (.*) = (.*)$/)
+  return { name: param, type, fallback }
+})
+for (const ext of extensions.filter((e) => e.collection === 'materials')) {
+  const { globals, methods } = ext.provides
+  const add = (name, seen, out, before, indent) => {
+    if (seen.has(name)) return
+    seen.add(name)
+    const list = materialParams(name)
+    const lines = [`\`${name}(${list.map((p) => `${p.name} = ${p.fallback}`).join(', ')})\``, '', ext.notes[name], `@see ${ext.documentation}`]
+    const text = doc(lines)
+    out.push((indent ? text : text.replace(/^ {2}/gm, '')) + `${before}${name}(${list.map((p) => `${p.name}?: ${p.type}`).join(', ')}): HydraSource`)
+  }
+  globals.forEach((name) => add(name, seenGlobals, globalsOut, 'declare function ', false))
+  methods.forEach((name) => add(name, seenMethods, methodsOut, '  ', true))
+}
+
 // p5 forms written for this editor: signatures by hand
 const p5FormTypes = {
   radiolaria: `type RadiolariaForm = 'ring' | 'cage' | 'lattice' | 'bush' | 'star' | 'basket'
@@ -1113,6 +1147,17 @@ for (const [name, { def, ext }] of shaderDefs) {
   const collection = collections.find((c) => c.id === ext.collection).name
   addSource({ name, group: collection === 'extra shaders' ? `${collection}: ${ext.name}` : collection,
     signature: callLabel(name, def), snippet: callSnippet(name, def), description: ext.description })
+}
+for (const ext of extensions.filter((e) => e.collection === 'materials')) {
+  for (const name of ext.provides.globals.filter((n) => n !== 'tilt_c')) {
+    const list = materialParams(name)
+    // paint() has to be sent to the buffer it reads, which the end of the chain decides
+    const shown = list.filter((p) => p.name !== 'buffer' && p.fallback !== 'wandering')
+    const positional = list.findIndex((p) => p.fallback === 'wandering')
+    const filled = positional < 0 ? shown : list.slice(0, positional)
+    addSource({ name, group: 'materials', signature: `${name}(${list.map((p) => `${p.name} = ${p.fallback}`).join(', ')})`,
+      snippet: `${name}(${filled.map((p, i) => `\${${i + 1}:${snippetText(p.fallback)}}`).join(', ')})`, description: ext.notes[name] })
+  }
 }
 // drawn on a canvas: set it up as s0 and start the chain with src(s0)
 const p5Setup = 'p5 = new P5()\np5.hide()\ns0.init({ src: p5.canvas })\n'
