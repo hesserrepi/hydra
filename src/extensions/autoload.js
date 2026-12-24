@@ -43,7 +43,8 @@ function waitUntil(check, timeout = 5000) {
 // force: run the script again even if it was loaded before (what an explicit loadScript does)
 function load(ext, force = false) {
   if (loaded.has(ext.id) && !force) return loaded.get(ext.id)
-  const p = injectScript(ext).then(async () => {
+  const requires = extensions.filter((other) => ext.requires?.includes(other.id))
+  const p = Promise.all(requires.map((other) => load(other))).then(() => injectScript(ext)).then(async () => {
     if (ext.ready) await waitUntil(ext.ready)
     const reapply = extensions.filter((other) => other.reapplyAfter?.includes(ext.id) && loaded.has(other.id))
     for (const other of reapply) await injectScript(other)

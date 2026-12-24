@@ -2465,6 +2465,27 @@ interface HydraSource {
    * @see extensions/effects/hydra-ink.js
    */
   ink(mode?: InkMode | InkOptions, options?: InkOptions): HydraSource
+  /**
+   * `grit(cells = 64, amount = 0.1, speed = 1)`
+   *
+   * Scatter the image like grains (small amount) or cells (big amount).
+   * @see https://github.com/hesserrepi/hydra/blob/main/public/extensions/materials/materials.js
+   */
+  grit(cells?: HydraParam, amount?: HydraParam, speed?: HydraParam): HydraSource
+  /**
+   * `linger(buffer = o0, times = 3)`
+   *
+   * Blend with a buffer several times over, for slow wet trails.
+   * @see https://github.com/hesserrepi/hydra/blob/main/public/extensions/materials/materials.js
+   */
+  linger(buffer?: HydraOutput, times?: number | (() => number)): HydraSource
+  /**
+   * `dye(speed = 1)`
+   *
+   * The drifting blue, violet and magenta colours of the sketches.
+   * @see https://github.com/hesserrepi/hydra/blob/main/public/extensions/materials/materials.js
+   */
+  dye(speed?: number): HydraSource
 }
 
 /** An output buffer: o0, o1, o2, o3. */
@@ -4791,6 +4812,69 @@ declare const song: {
  */
 /** Play vids/uboa.mp4 on s0, in sync, only while Uboa - The Origin of My Depression plays on the connected Spotify account, with the synced lyrics (Newsreader, on s1) as translucent glowing light on top. */
 declare function uboa(options?: SongVideoOptions & { url?: string; /** Lyrics style, or false for no lyrics. */ lyrics?: LyricsStyle | false; /** Source for the lyrics (default s1). */ lyricsSource?: HydraExternalSource; /** Your own look for the words: (text, video) => chain. */ letters?: (text: HydraExternalSource, video: HydraExternalSource) => any }): SongVideo | null
+/**
+ * `sand(grain = 64, folds = wandering, speed = 1, buffer = o3)`
+ *
+ * Coloured dust that settles in mirrored drifts. grain: low = coarse, high = fine. Runs in its own output (o3).
+ * @see https://github.com/hesserrepi/hydra/blob/main/public/extensions/materials/materials.js
+ */
+declare function sand(grain?: HydraParam, folds?: HydraParam, speed?: HydraParam, buffer?: HydraOutput): HydraSource
+/**
+ * `satin(folds = 3, sheen = 0.6, hue = 0.64, speed = 1)`
+ *
+ * A sheet of cloth hanging in slow folds. sheen: 0 = matte, 1 = shiny. hue: 0-1 round the colour wheel.
+ * @see https://github.com/hesserrepi/hydra/blob/main/public/extensions/materials/materials.js
+ */
+declare function satin(folds?: HydraParam, sheen?: HydraParam, hue?: HydraParam, speed?: HydraParam): HydraSource
+/**
+ * `lichen(cells = 24, growth = 0.1, speed = 0.4, buffer = o2)`
+ *
+ * Crusts of overlapping round cells, like lichen or poured acrylic. cells: low = big blisters. Runs in its own output (o2).
+ * @see https://github.com/hesserrepi/hydra/blob/main/public/extensions/materials/materials.js
+ */
+declare function lichen(cells?: HydraParam, growth?: HydraParam, speed?: HydraParam, buffer?: HydraOutput): HydraSource
+/**
+ * `lacquer(tiles = 4, shine = 1, speed = 1, buffer = o1)`
+ *
+ * Glaze that slowly changes colour, with bright seams running through it. Runs in its own output (o1).
+ * @see https://github.com/hesserrepi/hydra/blob/main/public/extensions/materials/materials.js
+ */
+declare function lacquer(tiles?: HydraParam, shine?: number | (() => number), speed?: number, buffer?: HydraOutput): HydraSource
+/**
+ * `pebbles(columns = 7, rows = 5, size = 0.9, sway = 0.3)`
+ *
+ * Smooth stones lit from one side, with transparent gaps: sand().layer(pebbles()).
+ * @see https://github.com/hesserrepi/hydra/blob/main/public/extensions/materials/materials.js
+ */
+declare function pebbles(columns?: HydraParam, rows?: HydraParam, size?: HydraParam, sway?: HydraParam): HydraSource
+/**
+ * `neon(b = [1, 2, 3, 4, 5, 4, 3, 2], c = [2, 3, 4, 5, 6, 5, 4, 3], sb = 1, sc = 1)`
+ *
+ * One bright wire bending through Lissajous figures; b and c are lists of frequencies.
+ * @see https://github.com/hesserrepi/hydra/blob/main/public/extensions/materials/materials.js
+ */
+declare function neon(b?: number[], c?: number[], sb?: number, sc?: number): HydraSource
+/**
+ * `paint(sides = 4, pace = 5, buffer = o0)`
+ *
+ * A soft brush shape that leaves itself behind. Send it to the buffer it reads: paint(4, 5, o1).out(o1)
+ * @see https://github.com/hesserrepi/hydra/blob/main/public/extensions/materials/materials.js
+ */
+declare function paint(sides?: HydraParam, pace?: number, buffer?: HydraOutput): HydraSource
+/**
+ * `tilt(freq = 4, speed = 3, react = 0.1, colour = 2)`
+ *
+ * osc() that jumps with the bass (a.fft[0]).
+ * @see https://github.com/hesserrepi/hydra/blob/main/public/extensions/materials/materials.js
+ */
+declare function tilt(freq?: HydraParam, speed?: number | (() => number), react?: number | (() => number), colour?: HydraParam): HydraSource
+/**
+ * `tilt_c(freq = 4, speed = 3, react = 0.1, colour = 2)`
+ *
+ * Same as tilt().
+ * @see https://github.com/hesserrepi/hydra/blob/main/public/extensions/materials/materials.js
+ */
+declare function tilt_c(freq?: HydraParam, speed?: number | (() => number), react?: number | (() => number), colour?: HydraParam): HydraSource
 type RadiolariaForm = 'ring' | 'cage' | 'lattice' | 'bush' | 'star' | 'basket'
 type RadiolariaPaletteName = 'haeckel' | 'cyanotype' | 'gilded' | 'ink' | 'neon'
 interface RadiolariaPalette {

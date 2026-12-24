@@ -41,6 +41,13 @@
       "author": "hesserrepi",
       "homepage": "https://github.com/hesserrepi/hydra/tree/main/public/extensions/curves",
       "license": "AGPL-3.0"
+    },
+    {
+      "id": "materials",
+      "name": "materials",
+      "author": "hesserrepi",
+      "homepage": "https://github.com/hesserrepi/hydra/tree/main/public/extensions/materials",
+      "license": "AGPL-3.0"
     }
   ],
   "sketches": [
@@ -67,6 +74,36 @@
       "name": "superformula-hand",
       "description": "The superformula with every number in your hands: functions, arrays and the mouse.",
       "code": "// The superformula with every number in your hands: functions, arrays and the mouse.\nsuperformula(\n  () => 3 + 9 * mouse.x / width,              // m: move the mouse left and right\n  () => 0.3 + 4 * mouse.y / height,           // n1: up and down\n  [1, 4, 0.5, 8].smooth(),                    // n2 cycles with the bpm\n  () => 2 + Math.sin(time * 0.3),             // n3\n  0.8, 0.005, 0.1,\n  () => time * 0.1                            // turn\n)\n  .mult(osc(6, 0.05, 1.2).kaleid(6))\n  .add(src(o0).scale(1.012), 0.75)\n  .out()\n"
+    },
+    {
+      "topic": "materials",
+      "name": "sand",
+      "description": "Coloured dust in mirrored drifts, with a dark stone lying on it.",
+      "code": "// Coloured dust in mirrored drifts, with a dark stone lying on it.\n// It runs in o3 by itself, so nothing on top gets dragged into the dust.\nsand(64, 6)                       // try sand(20, 3) for coarse sand\n  .saturate(1.3)\n  .mult(shape(60, 0.3, 0.02).invert())\n  .add(satin(2, 0.4, 0.05).mult(shape(60, 0.3, 0.02)))\n  .out()\n"
+    },
+    {
+      "topic": "materials",
+      "name": "satin",
+      "description": "Cloth in slow folds; the bass makes it shine. a.show() shows the sound levels.",
+      "code": "// Cloth in slow folds; the bass makes it shine. a.show() shows the sound levels.\nsatin(3, () => 0.4 + a.fft[0], 0.64)   // folds, sheen, hue 0-1\n  .grit(200, 0.01, 0.2)\n  .out()\n"
+    },
+    {
+      "topic": "materials",
+      "name": "lichen-window",
+      "description": "Lichen as a base layer, seen through a neon wire that has been bent out of shape.",
+      "code": "// Lichen as a base layer, seen through a neon wire that has been bent out of shape.\nlichen(24)                        // try lichen(10) for big blisters\n  .mult(neon().modulateScale(noise(3), 0.4).add(solid(1, 1, 1), 0.6))\n  .out()\n"
+    },
+    {
+      "topic": "materials",
+      "name": "lacquer-pebbles",
+      "description": "Stones lying on lacquer. The gaps between the stones are transparent.",
+      "code": "// Stones lying on lacquer. The gaps between the stones are transparent.\nlacquer(4)\n  .layer(pebbles(6, 4, 0.8))\n  .out()\n"
+    },
+    {
+      "topic": "materials",
+      "name": "grit-linger-dye",
+      "description": "The three finishes on a plain oscillator: change one number at a time to feel each.",
+      "code": "// The three finishes on a plain oscillator: change one number at a time to feel each.\ntilt(6, 0.3, 1, 1.5)              // jumps with the bass\n  .rotate(0.8)\n  .dye()                          // drifting blue, violet and magenta\n  .grit(24, 0.2, 0.3)             // cells; .grit(64, 0.1) gives grains\n  .linger(o0, 3)                  // wet trails, 0 = none\n  .out()\n"
     },
     {
       "topic": "p5",
@@ -567,6 +604,62 @@
       "signature": "superbloom(m = 6, wander = 2.5, n1 = 1.2, n23 = 1.6, nWander = 0.9, speed = 0.25, layers = 4, thick = 0.005, spin = 0.08)",
       "snippet": "superbloom(${1:6}, ${2:2.5}, ${3:1.2}, ${4:1.6}, ${5:0.9}, ${6:0.25}, ${7:4}, ${8:0.005}, ${9:0.08})",
       "description": "Gielis' superformula: one outline whose numbers m, n1, n2, n3 turn it into stars, flowers, polygons and blobs. superbloom() lets it morph on its own, with echo layers lagging behind."
+    },
+    {
+      "name": "sand",
+      "group": "materials",
+      "signature": "sand(grain = 64, folds = wandering, speed = 1, buffer = o3)",
+      "snippet": "sand(${1:64})",
+      "description": "Coloured dust that settles in mirrored drifts. grain: low = coarse, high = fine. Runs in its own output (o3)."
+    },
+    {
+      "name": "satin",
+      "group": "materials",
+      "signature": "satin(folds = 3, sheen = 0.6, hue = 0.64, speed = 1)",
+      "snippet": "satin(${1:3}, ${2:0.6}, ${3:0.64}, ${4:1})",
+      "description": "A sheet of cloth hanging in slow folds. sheen: 0 = matte, 1 = shiny. hue: 0-1 round the colour wheel."
+    },
+    {
+      "name": "lichen",
+      "group": "materials",
+      "signature": "lichen(cells = 24, growth = 0.1, speed = 0.4, buffer = o2)",
+      "snippet": "lichen(${1:24}, ${2:0.1}, ${3:0.4})",
+      "description": "Crusts of overlapping round cells, like lichen or poured acrylic. cells: low = big blisters. Runs in its own output (o2)."
+    },
+    {
+      "name": "lacquer",
+      "group": "materials",
+      "signature": "lacquer(tiles = 4, shine = 1, speed = 1, buffer = o1)",
+      "snippet": "lacquer(${1:4}, ${2:1}, ${3:1})",
+      "description": "Glaze that slowly changes colour, with bright seams running through it. Runs in its own output (o1)."
+    },
+    {
+      "name": "pebbles",
+      "group": "materials",
+      "signature": "pebbles(columns = 7, rows = 5, size = 0.9, sway = 0.3)",
+      "snippet": "pebbles(${1:7}, ${2:5}, ${3:0.9}, ${4:0.3})",
+      "description": "Smooth stones lit from one side, with transparent gaps: sand().layer(pebbles())."
+    },
+    {
+      "name": "neon",
+      "group": "materials",
+      "signature": "neon(b = [1, 2, 3, 4, 5, 4, 3, 2], c = [2, 3, 4, 5, 6, 5, 4, 3], sb = 1, sc = 1)",
+      "snippet": "neon(${1:[1, 2, 3, 4, 5, 4, 3, 2]}, ${2:[2, 3, 4, 5, 6, 5, 4, 3]}, ${3:1}, ${4:1})",
+      "description": "One bright wire bending through Lissajous figures; b and c are lists of frequencies."
+    },
+    {
+      "name": "paint",
+      "group": "materials",
+      "signature": "paint(sides = 4, pace = 5, buffer = o0)",
+      "snippet": "paint(${1:4}, ${2:5})",
+      "description": "A soft brush shape that leaves itself behind. Send it to the buffer it reads: paint(4, 5, o1).out(o1)"
+    },
+    {
+      "name": "tilt",
+      "group": "materials",
+      "signature": "tilt(freq = 4, speed = 3, react = 0.1, colour = 2)",
+      "snippet": "tilt(${1:4}, ${2:3}, ${3:0.1}, ${4:2})",
+      "description": "osc() that jumps with the bass (a.fft[0])."
     },
     {
       "name": "radiolaria",
@@ -2229,6 +2322,39 @@
         "globals": [
           "superformula",
           "superbloom"
+        ]
+      }
+    },
+    {
+      "id": "materials/materials",
+      "collection": "materials",
+      "name": "materials",
+      "author": "hesserrepi",
+      "documentation": "https://github.com/hesserrepi/hydra/blob/main/public/extensions/materials/materials.js",
+      "description": "Base layers that look like stuff: sand, satin, lichen, lacquer, pebbles, neon, paint, tilt. Plus finishes for any source: grit (grains and cells), linger (wet trails), dye (drifting colours). sand, lichen and lacquer run in o3, o2 and o1 by themselves.",
+      "examples": [
+        "lichen()\n  .layer(osc(20, 0.05, 1).mask(shape(4, 0.4, 0.01)))\n  .out()",
+        "satin(4, 0.8, 0.95)\n  .modulate(sand(), 0.05)\n  .out()",
+        "pebbles(6, 4)\n  .mult(lichen(40).saturate(1.4).brightness(0.2))\n  .out()",
+        "osc(6, 0.05, 1)\n  .dye()\n  .grit(24, 0.15, 0.3)\n  .linger(o0)\n  .out()"
+      ],
+      "autoload": true,
+      "provides": {
+        "globals": [
+          "sand",
+          "satin",
+          "lichen",
+          "lacquer",
+          "pebbles",
+          "neon",
+          "paint",
+          "tilt",
+          "tilt_c"
+        ],
+        "methods": [
+          "grit",
+          "linger",
+          "dye"
         ]
       }
     }

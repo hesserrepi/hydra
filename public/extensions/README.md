@@ -27,6 +27,10 @@ such as `harmonograph.js` (damped pendulums that drift between swings, drawn on 
 canvas used as `s0`) and `lib-superformula.js` (Gielis' superformula as the
 `superformula()` and `superbloom()` sources).
 
+`materials/` is not vendored either: base layers that look like stuff (`sand()`,
+`satin()`, `lichen()`, `lacquer()`, `pebbles()`...) and finishes to chain on any
+source (`.grit()`, `.linger()`, `.dye()`).
+
 Do not edit the vendored files here; fix things upstream and re-run
 `npm run vendor-extensions`. Which function names load which file is defined in
 `src/extensions/registry.js`.

@@ -11,12 +11,15 @@
 // ready: optional check for extensions that finish setting up after their
 // script has run
 //
+// requires: optional ids of extensions to load first
+//
 // When two extensions provide the same name, the one listed first wins.
 
 import { pictureShaders, PICTURE_SHADERS_CDN } from './picture-shaders.js'
 import { effects, EFFECTS_CDN } from './effects.js'
 import { p5Forms, P5_FORMS_CDN } from './p5-forms.js'
 import { curves, CURVES_CDN } from './curves.js'
+import { materials, MATERIALS_CDN } from './materials.js'
 
 const HYPER_HYDRA_CDN = 'https://cdn.jsdelivr.net/gh/geikha/hyper-hydra@latest/'
 const HYPER_HYDRA_DOCS = 'https://github.com/geikha/hyper-hydra/blob/main/doc/'
@@ -65,6 +68,13 @@ export const collections = [
     name: 'curves',
     author: 'hesserrepi',
     homepage: 'https://github.com/hesserrepi/hydra/tree/main/public/extensions/curves',
+    license: 'AGPL-3.0'
+  },
+  {
+    id: 'materials',
+    name: 'materials',
+    author: 'hesserrepi',
+    homepage: 'https://github.com/hesserrepi/hydra/tree/main/public/extensions/materials',
     license: 'AGPL-3.0'
   }
 ]
@@ -465,7 +475,8 @@ render()`]
   ...pictureShaders,
   ...effects,
   ...p5Forms,
-  ...curves
+  ...curves,
+  ...materials
 ]
 
 // URLs people already use in sketches, mapped to the bundled copies:
@@ -475,6 +486,7 @@ render()`]
 // the fork's own effects on jsDelivr (see ./effects.js)
 // the fork's own p5 forms on jsDelivr (see ./p5-forms.js)
 // the fork's own curves on jsDelivr (see ./curves.js)
+// the fork's own materials on jsDelivr (see ./materials.js)
 // libraries the bundled extensions load from a CDN, served from public/vendor/
 // instead (copied from node_modules by scripts/copy-runtime.mjs)
 const localCopies = {
@@ -504,7 +516,7 @@ export function extensionsForURL(url) {
   }
 
   if (parsed.href.startsWith(EFFECTS_CDN) || parsed.href.startsWith(P5_FORMS_CDN) ||
-      parsed.href.startsWith(CURVES_CDN)) {
+      parsed.href.startsWith(CURVES_CDN) || parsed.href.startsWith(MATERIALS_CDN)) {
     return extensions.filter((ext) => ext.url === parsed.href)
   }
 
